@@ -485,10 +485,9 @@ export default function Home() {
             ) : (
               filteredChats.map((chat) => {
                 const isActive = chat.id === activeChatId;
-                const preview =
-                  chat.messages[chat.messages.length - 1]?.content
-                    .replace(/[#*`]/g, "")
-                    .slice(0, 38) + "…" ?? "Empty session";
+                const preview = chat.messages[chat.messages.length - 1]?.content
+  ? chat.messages[chat.messages.length - 1].content.replace(/[#*`]/g, "").slice(0, 38) + "..."
+  : "Empty session";
                 return (
                   <button
                     key={chat.id}
